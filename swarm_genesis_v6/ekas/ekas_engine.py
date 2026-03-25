@@ -41,7 +41,7 @@ class EkasDB:
     """Motor de banco de dados EKAS v1.0 — Inteligencia externa multi-projeto."""
 
     def __init__(self, db_path: Path = EKAS_DB_PATH):
-        self.db_path = db_path
+        self.db_path = Path(db_path) if not isinstance(db_path, Path) else db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._ensure_db()
 

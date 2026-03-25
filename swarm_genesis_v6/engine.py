@@ -57,7 +57,7 @@ class SwarmDB:
     """Motor de banco de dados SWARM GENESIS v7."""
 
     def __init__(self, db_path: Path = DB_PATH):
-        self.db_path = db_path
+        self.db_path = Path(db_path) if not isinstance(db_path, Path) else db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._ensure_db()
 
